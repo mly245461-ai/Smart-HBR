@@ -4,28 +4,33 @@ name: Build Smart-BR APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: subosito/flutter-action@v2
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
         with:
           channel: stable
 
-      - run: flutter create --platforms=android --project-name smart_br .
+      - name: Get dependencies
+        run: flutter pub get
 
-      - run: flutter pub get
+      - name: Build APK
+        run: flutter build apk --release
 
-      - run: flutter build apk --release
-
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
-          name: Smart-BR-release-apk
+          name: Smart-BR-APK
           path: build/app/outputs/flutter-apk/app-release.apk
+
 
 
