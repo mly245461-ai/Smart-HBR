@@ -1,3 +1,4 @@
+
 name: Build Smart-BR APK
 
 on:
@@ -19,6 +20,8 @@ jobs:
       - run: flutter create --platforms=android --project-name smart_br .
 
       - run: flutter pub get
+
+      - run: dart run flutter_launcher_icons
 
       - run: flutter build apk --release
 
